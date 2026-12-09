@@ -1,10 +1,7 @@
-# Ensure completion is initialized
-autoload -Uz compinit
-compinit
-
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="robbyrussell"
+# Starship renders the prompt, so skip loading an Oh My Zsh theme
+ZSH_THEME=""
 
 plugins=(
   git
@@ -183,6 +180,8 @@ function y() {
 	command rm -f -- "$tmp"
 }
 
+alias hdr=herdr
+
 export FZF_DEFAULT_OPTS="
   --height=70%
   --border=rounded
@@ -202,9 +201,6 @@ export PATH="$HOME/.yarn/bin:$PATH"
 # Added by Antigravity
 export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
-export NVM_DIR="$HOME/.nvm"
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
@@ -212,8 +208,6 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 # Added by Windsurf
 export PATH="$HOME/.codeium/windsurf/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
-
 
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
@@ -225,14 +219,25 @@ export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
 export EDITOR="env XDG_CONFIG_HOME=$HOME/neovim-distro NVIM_APPNAME=simple-nvim nvim"
 export VISUAL="env XDG_CONFIG_HOME=$HOME/neovim-distro NVIM_APPNAME=simple-nvim nvim"
 
-# Dynamically set Delta theme based on Kitty theme
+# Dynamically set Delta theme based on Kitty theme (pure Zsh, no subprocesses)
 update_delta_theme() {
   local kitty_conf="$HOME/.config/kitty/kitty.conf"
   local current_theme="$HOME/.config/kitty/current-theme.conf"
-  local theme_name=""
+  local theme_name="" in_block=0 line="" bg=""
 
-  if [[ -f "$kitty_conf" ]]; then
-    theme_name=$(sed -n '/# BEGIN_KITTY_THEME/,/# END_KITTY_THEME/p' "$kitty_conf" | grep -v 'BEGIN_KITTY_THEME' | grep -v 'END_KITTY_THEME' | grep -E '^# ' | head -n 1 | sed 's/^# *//')
+  if [[ -r "$kitty_conf" ]]; then
+    while IFS= read -r line; do
+      if [[ "$line" == *"# BEGIN_KITTY_THEME"* ]]; then
+        in_block=1
+        continue
+      elif [[ "$line" == *"# END_KITTY_THEME"* ]]; then
+        break
+      elif (( in_block )) && [[ "$line" == \#\ * ]]; then
+        theme_name="${line#\# }"
+        theme_name="${theme_name#"${theme_name%%[![:space:]]*}"}"
+        break
+      fi
+    done < "$kitty_conf"
   fi
 
   case "$theme_name" in
@@ -252,9 +257,14 @@ update_delta_theme() {
     *"Gruvbox"*)        export DELTA_FEATURES="gruvbox-dark" ;;
     *)
       # Fallback: check background color brightness in current-theme.conf
-      if [[ -f "$current_theme" ]]; then
-        local bg=$(awk '/^background/ {print $2}' "$current_theme")
-        if [[ "$bg" =~ ^#[e-fE-F] ]]; then
+      if [[ -r "$current_theme" ]]; then
+        while IFS= read -r line; do
+          if [[ "$line" == background[[:space:]]* ]]; then
+            bg="${${=line}[2]}"
+            break
+          fi
+        done < "$current_theme"
+        if [[ "$bg" == \#[e-fE-F]* ]]; then
           export DELTA_FEATURES="catppuccin-latte"
         else
           export DELTA_FEATURES="catppuccin-mocha"
@@ -267,6 +277,9 @@ update_delta_theme() {
 }
 update_delta_theme
 
-
 # Added by the Postman CLI installer
 export PATH='/usr/local/bin':"$PATH"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+export PATH="$PATH:$HOME/.lmstudio/bin"
