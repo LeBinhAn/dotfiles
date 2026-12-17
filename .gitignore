@@ -87,4 +87,4 @@ hosts.yml
 
 
 # --- 8. Github workflows ---
-!.workflows
+!/.github/workflows/
