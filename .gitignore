@@ -84,3 +84,7 @@ auth.json
 credentials*
 *token*
 hosts.yml
+
+
+# --- 8. Github workflows ---
+!.workflows
