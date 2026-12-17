@@ -1,1 +1,79 @@
-.config/tmux/plugins
+# =====================================================================
+# Dotfiles (bare repo, work-tree = $HOME) — chế độ WHITELIST
+# Ignore tất cả, chỉ mở những gì chủ đích track.
+# Thêm app mới: thêm một dòng `!` ở mục tương ứng.
+# =====================================================================
+
+# --- 1. $HOME ---
+/*
+!/.gitignore
+!/.gitconfig
+!/.zshrc
+!/.claude/
+!/.config/
+!/neovim-distro/
+# Thêm các dotfile khác ở $HOME mà bạn đang track (xem lệnh ở phần dưới)
+
+# --- 2. ~/.claude: chỉ lấy cấu hình, bỏ dữ liệu runtime ---
+/.claude/*
+!/.claude/statusline-command.sh
+!/.claude/settings.json
+!/.claude/CLAUDE.md
+!/.claude/commands/
+!/.claude/agents/
+!/.claude/hooks/
+!/.claude/skills/
+
+# --- 3. ~/.config ---
+/.config/*
+!/.config/btop/
+!/.config/delta/
+!/.config/devin/
+!/.config/fastfetch/
+!/.config/gh/
+!/.config/git/
+!/.config/herd-lite/
+!/.config/htop/
+!/.config/kitty/
+!/.config/lazydocker/
+!/.config/lazygit/
+!/.config/opencode/
+!/.config/scripts/
+!/.config/starship/
+!/.config/tmux/
+!/.config/wallpapers/
+!/.config/wezterm/
+!/.config/zed/
+# Cố ý KHÔNG mở: gitlab, gtk-3.0, herdr, herdr-app, k9s, raycast, yarn
+
+# --- 4. Noise riêng của từng app (nằm trong thư mục đã mở) ---
+/.config/tmux/plugins/
+/.config/lazygit/state.yml
+/.config/zed/extensions/
+/.config/zed/conversations/
+/.config/zed/prompts/
+
+# --- 5. Neovim distro (NVIM_APPNAME) ---
+# Plugin nằm ở ~/.local/share/<appname> nên không có trong repo.
+# Giữ lazy-lock.json và lazyvim.json để tái lập môi trường.
+**/plugin/packer_compiled.lua
+**/spell/*.spl
+
+# --- 6. Rác áp dụng ở mọi cấp ---
+.DS_Store
+*.log
+*.swp
+*~
+node_modules/
+.cache/
+
+# --- 7. Secret áp dụng ở mọi cấp (lưới an toàn cuối) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+auth.json
+credentials*
+*token*
+hosts.yml
