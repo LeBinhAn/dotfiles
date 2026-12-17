@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # "npm" dùng chung cho cả npm, Yarn và pnpm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      # Trường bắt buộc theo cú pháp của GitHub, nhưng sẽ bị vô hiệu hóa bởi limit = 0
+      interval: "weekly"
+    # Đặt bằng 0 để tắt cập nhật phiên bản định kỳ, chỉ giữ lại PR vá lỗi bảo mật
+    open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
+      - "security"
+    # (Tuỳ chọn) Gom các bản vá bảo mật vào một PR duy nhất để tránh bị spam
+    groups:
+      security-patches:
+        applies-to: security-updates
+        patterns:
+          - "*"
