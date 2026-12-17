@@ -4,6 +4,13 @@
 # Thêm app mới: thêm một dòng `!` ở mục tương ứng.
 # =====================================================================
 
+# Phòng hờ
+# gemini-cli settings
+.gemini/
+
+# GitHub App credentials
+gha-creds-*.json
+
 # --- 1. $HOME ---
 /*
 !/.gitignore
