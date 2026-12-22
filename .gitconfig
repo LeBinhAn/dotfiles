@@ -1,5 +1,6 @@
 [include]
 	path = ~/.config/delta/themes.gitconfig
+  path = ~/.gitconfig.local
 
 [gpg]
 	format = ssh
@@ -27,3 +28,7 @@
 
 [difftool "delta"]
 	cmd = delta "$LOCAL" "$REMOTE"
+
+[credential]
+	helper = osxkeychain
+	useHttpPath = true
