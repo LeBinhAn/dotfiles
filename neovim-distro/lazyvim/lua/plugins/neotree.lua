@@ -11,5 +11,12 @@ return {
     window = {
       position = "right",
     },
+    filesystem = {
+      filtered_items = {
+        visible = true, -- show hidden files dimmed/distinct instead of omitting them
+        hide_dotfiles = false,
+        hide_gitignored = false,
+      },
+    },
   },
 }
