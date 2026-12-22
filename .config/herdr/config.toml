@@ -1,0 +1,15 @@
+onboarding = false
+
+[ui.toast]
+delivery = "herdr"
+
+[theme]
+name = "solarized-light"
+auto_switch = false
+
+[ui.sound]
+enabled = true
+
+[ui]
+status_indicators = "symbols"
+sidebar_width = 50
