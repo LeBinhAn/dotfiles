@@ -54,6 +54,10 @@ function fza() {
 alias lz='XDG_CONFIG_HOME=~/neovim-distro NVIM_APPNAME=lazyvim nvim'
 alias lzcf='XDG_CONFIG_HOME="$HOME/neovim-distro" NVIM_APPNAME=lazyvim nvim "$HOME/neovim-distro/lazyvim"'
 
+# Set Lazyvim as Sudo Editor
+export SUDO_EDITOR='XDG_CONFIG_HOME=~/neovim-distro NVIM_APPNAME=lazyvim nvim'
+
+
 # Custom interaction bindings.
 alias t1="tree -a -L 1"
 alias t2="tree -a -L 2"
