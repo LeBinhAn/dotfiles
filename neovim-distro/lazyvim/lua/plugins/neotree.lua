@@ -15,7 +15,13 @@ return {
       filtered_items = {
         visible = true, -- show hidden files dimmed/distinct instead of omitting them
         hide_dotfiles = false,
-        hide_gitignored = false,
+        never_show = {
+          "node_modules",
+        },
+        hide_by_name = {
+          "dist",
+          "build",
+        },
       },
     },
   },
